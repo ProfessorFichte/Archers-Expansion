@@ -3,6 +3,15 @@
 All notable changes to Archers Expansion are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.2.3+1.21.1]
+
+### Fixed
+
+- Archers is now declared as a required mod, so the loader tells you when it is missing instead of crashing
+- Fixed Alter Ego being able to drop copies of the equipment of its owner
+- Fixed Explosive Barrels losing their health and running fuse after reloading the world
+- Venom Flasks in flight are no longer saved with the world
+
 ## [2.2.2+1.21.1]
 
 ### Fixed

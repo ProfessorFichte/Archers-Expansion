@@ -141,6 +141,7 @@ public class AlterEgoEntity extends PathAwareEntity implements SpellEntity.Spawn
     @Override
     public void onTrackedDataSet(TrackedData<?> data) {
         super.onTrackedDataSet(data);
+        if (!this.getWorld().isClient()) return;
         var rawSpellId = this.getDataTracker().get(SPELL_ID_TRACKER);
         if (rawSpellId != null && !rawSpellId.isEmpty()) {
             this.spellId = Identifier.of(rawSpellId);
@@ -262,7 +263,7 @@ public class AlterEgoEntity extends PathAwareEntity implements SpellEntity.Spawn
     }
 
     @Override
-    protected void dropInventory() {
+    protected void dropEquipment(ServerWorld world, net.minecraft.entity.damage.DamageSource source, boolean causedByPlayer) {
     }
 
     private void triggerExplosion() {

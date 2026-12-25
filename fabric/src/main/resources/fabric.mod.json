@@ -34,6 +34,7 @@
 		"minecraft": ">=${minecraft_compat_version}",
 		"java": ">=21",
 		"fabric-api": "*",
+		"archers": "*",
 		"armor_model_api": ">=${armor_model_api_version}",
 		"spell_engine": ">=${spell_engine_version}",
 		"ranged_weapon_api": ">=${ranged_weapon_api_version}",

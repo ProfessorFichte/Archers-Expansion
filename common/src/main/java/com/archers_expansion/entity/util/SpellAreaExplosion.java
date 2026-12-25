@@ -30,7 +30,9 @@ public class SpellAreaExplosion {
                     spell.impacts, new SpellExecution.ImpactContext()
                             .power(SpellPower.getSpellPower(spell.school, owner))
                             .position(source.getPos()));
-            ParticleHelper.sendBatches(target, spell.impacts.get(0).visuals.particles);
+            if (!spell.impacts.isEmpty()) {
+                ParticleHelper.sendBatches(target, spell.impacts.get(0).visuals.particles);
+            }
         }
     }
 }

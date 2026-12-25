@@ -29,6 +29,13 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.archers_expansion]]
+modId = "archers"
+type = "required"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.archers_expansion]]
 modId = "armor_model_api"
 type = "required"
 versionRange = "[${armor_model_api_version},)"

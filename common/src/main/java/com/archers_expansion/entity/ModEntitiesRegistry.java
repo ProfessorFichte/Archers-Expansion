@@ -54,6 +54,7 @@ public class ModEntitiesRegistry {
                         .dimensions(0.6F, 0.6F)
                         .maxTrackingRange(64)
                         .trackingTickInterval(10)
+                        .disableSaving()
                         .build("poison_flask")
         );
 
