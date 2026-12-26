@@ -40,7 +40,7 @@
         "status_effect": {
           "effect_id": "mrpg_lib:frosted",
           "amplifier": 1,
-          "amplifier_cap": 4,
+          "amplifier_cap": 9,
           "apply_mode": "ADD"
         }
       },

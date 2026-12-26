@@ -709,7 +709,7 @@ public class ArchersExpansionSpells {
         );
         spell.deliver.stash_effect.impact_mode = Spell.Delivery.StashEffect.ImpactMode.TRANSFER;
 
-        var frost = SpellBuilder.Impacts.effectAdd(MRPGCEffects.FROSTED.id.toString(), 10, 1, 4);
+        var frost = SpellBuilder.Impacts.effectAdd(MRPGCEffects.FROSTED.id.toString(), 10, 1, 9);
         frost.action.status_effect.refresh_duration = true;
         freezeImmuneDeny(frost);
         frost.visuals = Fx.Visuals.of(

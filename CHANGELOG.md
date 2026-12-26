@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [2.2.3+1.21.1]
 
+### Changed
+
+- Frozen Shot can now stack Frosted up to level X, so it still leads to Frozen Solid with the new frost rule of More RPG Library
+
 ### Fixed
 
 - Archers is now declared as a required mod, so the loader tells you when it is missing instead of crashing
