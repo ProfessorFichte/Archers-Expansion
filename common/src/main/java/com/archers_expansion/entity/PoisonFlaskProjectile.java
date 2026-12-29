@@ -2,6 +2,8 @@ package com.archers_expansion.entity;
 
 import com.archers_expansion.sounds.Sounds;
 import com.google.gson.Gson;
+import net.minecraft.entity.EntityDimensions;
+import net.minecraft.entity.EntityPose;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.data.DataTracker;
@@ -37,6 +39,8 @@ public class PoisonFlaskProjectile extends ProjectileEntity {
     private SpellExecution.ImpactContext context;
     private final Gson gson = new Gson();
 
+    private static final TrackedData<Float> TRACKER_SCALE =
+            DataTracker.registerData(PoisonFlaskProjectile.class, TrackedDataHandlerRegistry.FLOAT);
     private static final TrackedData<String> TRACKER_SPELL_ID =
             DataTracker.registerData(PoisonFlaskProjectile.class, TrackedDataHandlerRegistry.STRING);
 
@@ -44,28 +48,42 @@ public class PoisonFlaskProjectile extends ProjectileEntity {
         super(entityType, world);
     }
 
-    public PoisonFlaskProjectile(World world, LivingEntity owner, RegistryEntry<Spell> spellEntry, SpellExecution.ImpactContext context) {
+    public PoisonFlaskProjectile(World world, LivingEntity owner, RegistryEntry<Spell> spellEntry, SpellExecution.ImpactContext context, float scale) {
         super(ENTITY_TYPE, world);
         this.setOwner(owner);
         this.spellEntry = spellEntry;
         this.context = context;
         this.getDataTracker().set(TRACKER_SPELL_ID, spellEntry.getKey().get().getValue().toString());
+        this.getDataTracker().set(TRACKER_SCALE, scale);
     }
 
     @Override
     protected void initDataTracker(DataTracker.Builder builder) {
         builder.add(TRACKER_SPELL_ID, "");
+        builder.add(TRACKER_SCALE, 1F);
     }
 
     @Override
     public void onTrackedDataSet(TrackedData<?> data) {
         super.onTrackedDataSet(data);
+        if (data.equals(TRACKER_SCALE)) {
+            this.calculateDimensions();
+        }
         if (this.getWorld().isClient && data.equals(TRACKER_SPELL_ID)) {
             var spellId = this.getDataTracker().get(TRACKER_SPELL_ID);
             if (spellId != null && !spellId.isEmpty()) {
                 this.spellEntry = SpellRegistry.from(this.getWorld()).getEntry(Identifier.of(spellId)).orElse(null);
             }
         }
+    }
+
+    public float getRenderScale() {
+        return this.getDataTracker().get(TRACKER_SCALE);
+    }
+
+    @Override
+    public EntityDimensions getDimensions(EntityPose pose) {
+        return super.getDimensions(pose).scaled(getRenderScale());
     }
 
     @Override

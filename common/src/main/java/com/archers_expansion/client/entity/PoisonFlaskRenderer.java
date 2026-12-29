@@ -43,7 +43,8 @@ public class PoisonFlaskRenderer<T extends PoisonFlaskProjectile> extends Entity
         var renderYaw = MathHelper.lerp(tickDelta, entity.prevYaw, entity.getYaw());
         matrixStack.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Y.rotationDegrees(renderYaw - 90F));
         matrixStack.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Z.rotationDegrees(pitch));
-        matrixStack.scale(0.8F, 0.8F, 0.8F);
+        var scale = 0.8F * entity.getRenderScale();
+        matrixStack.scale(scale, scale, scale);
 
         CustomModels.render(
             RENDER_LAYER,
