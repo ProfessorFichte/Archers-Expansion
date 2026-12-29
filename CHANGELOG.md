@@ -3,6 +3,13 @@
 All notable changes to Archers Expansion are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.2.4+1.21.1]
+
+### Fixed
+
+- Venom Cask now works with spell modifiers that add projectiles or make them bigger, extra flasks fly in a fan
+- Modifiers for Venom Cask now also reach its poison cloud (damage, duration, effects)
+
 ## [2.2.3+1.21.1]
 
 ### Changed
