@@ -1467,10 +1467,7 @@ public class ArchersExpansionSpells {
         return new Entry(id, spell, title, description, null);
     }
 
-    /// This class is loaded on a dedicated server (datagen and spell registration reference it),
-    /// but the handler bodies below call the client-only `SpellTooltip.formattedRange`. That's only
-    /// safe because this method itself is called exclusively from `ArchersExpansionModClient.init()`,
-    /// so the lambdas are never created - let alone run - on a server.
+    // Only call this from client init, the lambdas use client-only classes.
     public static void registerTooltipTokens() {
         subSpellDamage(ALTER_EGO.id(), ALTER_EGO_EXPLOSION.id(), "{explosion_damage}");
         subSpellDamage(explosive_barrel.id(), EXPLOSIVE_BARREL_EXPLOSION.id(), "{explosion_damage}");

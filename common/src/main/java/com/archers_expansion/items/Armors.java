@@ -605,11 +605,8 @@ public class Armors {
         Armor.register(configs, entries, Group.KEY);
     }
 
-    /// Sets registered into a different creative tab (e.g. Armory RPGs compat) get added to
-    /// {@link Group#KEY} like every other set by {@link Armor#register}, so the caller also needs to
-    /// pull them back out of the default tab. Each platform owns the actual add/remove event wiring
-    /// (Fabric's `FabricItemGroupEntries` vs NeoForge's `BuildCreativeModeTabContentsEvent` aren't
-    /// portable through a common interface), this just hands over what needs moving where.
+    // Sets shown in another creative tab still land in Group.KEY first,
+    // so each loader has to move them itself.
     public static void forEachGroupOverride(GroupOverrideConsumer consumer) {
         for (var override : groupOverrides.entrySet()) {
             consumer.accept(override.getKey().armorSet().pieces(), override.getValue());

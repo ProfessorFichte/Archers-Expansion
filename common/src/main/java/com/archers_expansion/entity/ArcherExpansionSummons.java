@@ -28,7 +28,8 @@ public class ArcherExpansionSummons {
         e.common.follow_range = 16;
         e.custom.add(new SummonedEntityConfig.CustomAttribute(
                 EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE.getIdAsString(), 0.25));
-        // GlacialBearEntityModel reads GENERIC_ATTACK_SPEED for its attack animation, but SummonedEntity.createAttributes() doesn't register it, so it must be seeded here or it throws.
+        // GlacialBearEntityModel reads GENERIC_ATTACK_SPEED, but SummonedEntity.createAttributes() doesn't register it.
+        // Without it the model throws.
         e.custom.add(new SummonedEntityConfig.CustomAttribute(
                 EntityAttributes.GENERIC_ATTACK_SPEED.getIdAsString(), 1.0));
         return e;
