@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Drinking milk while Infiltrator's Vanish is active can no longer crash the game
 - Venom Cask now works with spell modifiers that add projectiles or make them bigger, extra flasks fly in a fan
 - Modifiers for Venom Cask now also reach its poison cloud (damage, duration, effects)
 

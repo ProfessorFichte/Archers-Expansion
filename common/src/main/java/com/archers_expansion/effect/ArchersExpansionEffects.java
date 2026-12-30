@@ -7,6 +7,8 @@ import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectCategory;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.server.ServerTask;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
 import net.spell_engine.rpg_series.config.AttributeModifier;
 import net.spell_engine.rpg_series.config.ConfigFile;
@@ -222,8 +224,13 @@ public class ArchersExpansionEffects {
         OnRemoval.configure(INFILTRATORS_VANISH.effect, (context) -> {
             ((InfiltratorsVanishEffect) INFILTRATORS_VANISH.effect).onStealthRemoved(context.entity());
             var speedEntry = getEntry(INFILTRATORS_SPEED);
-            if (context.entity().hasStatusEffect(speedEntry)) {
-                context.entity().removeStatusEffect(speedEntry);
+            var vanishEntry = getEntry(INFILTRATORS_VANISH);
+            var entity = context.entity();
+            // Milk clears all effects in one loop, so removing another effect in here would crash it.
+            if (entity.getWorld() instanceof ServerWorld world) {
+                world.getServer().send(new ServerTask(world.getServer().getTicks(), () -> {
+                    if (!entity.hasStatusEffect(vanishEntry)) entity.removeStatusEffect(speedEntry);
+                }));
             }
         });
     }
